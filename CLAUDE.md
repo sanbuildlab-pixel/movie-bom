@@ -16,7 +16,7 @@ KMDB에서 포스터·줄거리·출연진 등 상세정보를 가져오는 한�
 | 언어 | TypeScript |
 | 스타일 | Tailwind CSS v4 (`@import "tailwindcss"`) |
 | 패키지 매니저 | npm |
-| 외부 API | KOBIS 오픈API, KMDb 오픈API |
+| 외부 API | KOBIS 오픈API, KMDb 오픈API, 한국문화정보원 미디어콘텐츠 촬영지 API |
 | 이미지 | Next.js `<Image>` (unoptimized, 외부 도메인 허용) |
 | 번들러 | Turbopack (기본값, Windows에서 간헐적 충돌 있음 → 아래 참고) |
 
@@ -29,6 +29,7 @@ KMDB에서 포스터·줄거리·출연진 등 상세정보를 가져오는 한�
 ```
 NEXT_PUBLIC_KOBIS_API_KEY=...   # 영화진흥위원회 KOBIS 오픈API
 NEXT_PUBLIC_KMDB_API_KEY=...    # 한국영화데이터베이스 KMDb 오픈API
+FILMING_LOCATION_API_KEY=...    # 한국문화정보원 미디어콘텐츠 영상 촬영지 API (api.odcloud.kr)
 ```
 
 - KOBIS 발급: https://www.kobis.or.kr → 오픈API 신청
@@ -46,9 +47,10 @@ NEXT_PUBLIC_KMDB_API_KEY=...    # 한국영화데이터베이스 KMDb 오픈API
 src/
 ├── app/
 │   ├── api/
-│   │   ├── boxoffice/route.ts      # KOBIS 주간 박스오피스 프록시 (targetDt 파라미터 지원)
-│   │   ├── movie-detail/route.ts   # KMDB 영화 상세정보 프록시 (±90일 날짜 범위 필터)
-│   │   └── search/route.ts         # KMDB 영화 검색 (슬라이딩 윈도우 서브스트링 병렬 검색)
+│   │   ├── boxoffice/route.ts          # KOBIS 주간 박스오피스 프록시 (targetDt 파라미터 지원)
+│   │   ├── movie-detail/route.ts       # KMDB 영화 상세정보 프록시 (±90일 날짜 범위 필터)
+│   │   ├── search/route.ts             # KMDB 영화 검색 (슬라이딩 윈도우 서브스트링 병렬 검색)
+│   │   └── filming-location/route.ts   # 한국문화정보원 촬영지 프록시 (제목 기반 필터, 24h 캐시)
 │   ├── globals.css                 # 전역 스타일 + slide-up 애니메이션
 │   ├── layout.tsx
 │   └── page.tsx                    # 메인 페이지 (Header + BoxOfficeList)
@@ -57,7 +59,8 @@ src/
 │   ├── WeekPicker.tsx              # 주차 선택 드롭다운 (최근 8주)
 │   ├── BoxOfficeList.tsx           # 박스오피스 목록 + 비동기 로딩 + 주차 전환
 │   ├── MovieCard.tsx               # 순위 카드 (포스터 2:3, 관객수, 점유율, NEW 뱃지)
-│   ├── MovieDetailModal.tsx        # 상세 바텀시트 모달 (줄거리·통계·예매 버튼)
+│   ├── MovieDetailModal.tsx        # 상세 바텀시트 모달 (영화정보 탭 + 촬영지 탭)
+│   ├── NewReleases.tsx             # 이번 주 개봉작 수평 스크롤 섹션 (rankOldAndNew=NEW 필터)
 │   └── RankBadge.tsx               # TOP3 강조 배지 (금·은·동)
 ├── lib/
 │   ├── api.ts                      # fetch 헬퍼 (fetchBoxOffice, fetchMovieDetail)

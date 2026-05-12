@@ -104,9 +104,6 @@ export default function Header() {
             <h1 className="text-[17px] font-bold text-gray-900">박스오피스</h1>
           </div>
           <div className="flex items-center gap-2">
-            <span className="text-xs text-[#3182F6] font-semibold bg-blue-50 px-2.5 py-1 rounded-full">
-              주간 TOP 10
-            </span>
             <button
               onClick={openSearch}
               aria-label="영화 검색"

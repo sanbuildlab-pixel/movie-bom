@@ -71,3 +71,20 @@ export interface SearchMovieResult {
   rating: string;
   nation: string;
 }
+
+export interface FilmingLocation {
+  id: number;
+  title: string;       // 콘텐츠 제목 (영화/드라마명)
+  placeName: string;   // 장소명
+  placeType: string;   // 장소타입
+  description: string; // 장소설명
+  address: string;     // 주소
+  lat: string;         // 위도
+  lng: string;         // 경도
+  mediaType: string;   // 미디어타입 (영화/드라마 등)
+  hours: string;       // 영업시간
+  breakTime: string;   // 브레이크타임
+  closed: string;      // 휴무일
+  phone: string;       // 전화번호
+  updatedAt: string;   // 최종작성일
+}

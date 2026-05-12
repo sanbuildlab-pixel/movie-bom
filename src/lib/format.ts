@@ -91,6 +91,20 @@ export function rankChange(inten: string): { label: string; color: string } {
 }
 
 /**
+ * 숫자(원)를 "X억 X천만원" 형식으로 포맷합니다.
+ * 예: 130000000000 → "1,300억원"
+ */
+export function formatRevenue(value: string | number): string {
+  const n = Number(value) || 0;
+  const uk = Math.floor(n / 100_000_000);       // 억
+  const man = Math.floor((n % 100_000_000) / 10_000); // 만
+  if (uk > 0 && man > 0) return `${uk.toLocaleString('ko-KR')}억 ${man.toLocaleString('ko-KR')}만원`;
+  if (uk > 0) return `${uk.toLocaleString('ko-KR')}억원`;
+  if (man > 0) return `${man.toLocaleString('ko-KR')}만원`;
+  return `${formatNumber(value)}원`;
+}
+
+/**
  * KMDB API 응답에 포함된 내부 태그 문자열을 제거합니다.
  * 예: !HS, !HE, !HE  등 느낌표로 시작하는 2~4자 대문자 태그
  */
